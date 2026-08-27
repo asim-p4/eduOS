@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Layout Backgrounds */
+  --bg-app: #EFF5FA;
+  --bg-card: #FFFFFF;
+
+  /* Brand / Primary */
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-primary-bg: #EBF3FE;
+  --color-primary-icon: #2563EB;
+
+  /* Text & Icon Colors */
+  --color-text-main: #0F172A;
+  --color-text-body: #1E293B;
+  --color-text-muted: #5B687A;
+  --color-text-subtle: #8F9CAE;
+  --color-icon-muted: #7A8B9E;
+
+  /* Borders & Dividers */
+  --color-border-divider: #F1F4F9;
+  --color-hover-bg: #F8FAFC;
+
+  /* Promo Card */
+  --promo-bg: #F8FAFC;
+  --promo-border: #E8EEF5;
+
+  /* Notice / Banner */
+  --notice-banner-bg: #E8F2FF;
+
+  /* KPI Accents */
+  --kpi-blue: #2563EB;
+  --kpi-blue-bg: #EFF6FF;
+  --kpi-green: #10B981;
+  --kpi-green-bg: #ECFDF5;
+  --kpi-purple: #8B5CF6;
+  --kpi-purple-bg: #F5F3FF;
+  --kpi-amber: #F59E0B;
+  --kpi-amber-bg: #FFFBEB;
+
+  /* Status Colors */
+  --status-active: #10B981;
+  --status-active-bg: #ECFDF5;
+  --status-inactive: #EF4444;
+  --status-inactive-bg: #FEF2F2;
+
+  /* Badges */
+  --badge-system-text: #475569;
+  --badge-system-bg: #E2E8F0;
+  --badge-custom-text: #2563EB;
+  --badge-custom-bg: #EBF3FE;
+
+  /* Action Locked */
+  --btn-locked-bg: #334155;
+  --btn-locked-text: #FFFFFF;
+
+  /* Table */
+  --table-header-bg: #EFF5FA;
+  --table-header-text: #5B687A;
+  --table-row-alt: #F3F7FB;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--color-text-body);
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom smooth scrollbar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+
+/* Hide scrollbar utility while maintaining scroll functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
