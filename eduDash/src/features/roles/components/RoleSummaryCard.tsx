@@ -1,21 +1,37 @@
 ﻿import React from 'react';
+import { Control, useWatch } from 'react-hook-form';
+import { AddRoleFormValues } from '../types/roles';
 
 interface RoleSummaryCardProps {
-  modulesSelectedCount: number;
+  control: Control<AddRoleFormValues>;
   totalModulesCount: number;
-  permissionsCount: number;
-  selectedDepartment: string;
 }
 
 export const RoleSummaryCard: React.FC<RoleSummaryCardProps> = ({
-  modulesSelectedCount,
+  control,
   totalModulesCount,
-  permissionsCount,
-  selectedDepartment,
 }) => {
+  // Isolated subscriptions: ONLY this card re-renders when department or permissions change
+  const watchedPermissions = useWatch({
+    control,
+    name: 'permissions',
+  });
+
+  const watchedDepartment = useWatch({
+    control,
+    name: 'department',
+  });
+
+  // Calculate live statistics inside this isolated component
+  const modulesSelectedCount = Object.keys(watchedPermissions).length;
+  const permissionsCount = Object.values(watchedPermissions).reduce(
+    (sum, actions) => sum + (actions?.length || 0),
+    0
+  );
+
   // Strip " Dashboard" suffix for clean dashboard display if present
-  const displayDashboard = selectedDepartment
-    ? selectedDepartment.replace(/ Dashboard$/i, '')
+  const displayDashboard = watchedDepartment
+    ? watchedDepartment.replace(/ Dashboard$/i, '')
     : 'None selected';
 
   return (
@@ -52,7 +68,7 @@ export const RoleSummaryCard: React.FC<RoleSummaryCardProps> = ({
         {/* Dashboard */}
         <div className="flex items-center justify-between">
           <span className="text-content-subtle">Dashboard</span>
-          <span className={`font-semibold ${selectedDepartment ? 'text-content-main' : 'text-content-subtle italic'}`}>
+          <span className={`font-semibold ${watchedDepartment ? 'text-content-main' : 'text-content-subtle italic'}`}>
             {displayDashboard}
           </span>
         </div>

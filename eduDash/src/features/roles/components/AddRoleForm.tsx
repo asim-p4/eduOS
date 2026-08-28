@@ -1,125 +1,71 @@
-﻿import React, { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useForm, useWatch } from 'react-hook-form';
-import { ArrowLeft } from 'lucide-react';
-import { AddRoleFormValues, PermissionAction } from '../types/roles';
-import { INITIAL_MODULES_PERMISSIONS } from '../data/modules.mock';
-import { Button } from './Button';
-import { RoleDetailsCard } from './RoleDetailsCard';
-import { RoleSummaryCard } from './RoleSummaryCard';
-import { ModulePermissionsTable } from './ModulePermissionsTable';
+﻿import React from "react";
+import { useNavigate } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowLeft } from "lucide-react";
+
+import { AddRoleFormValues, CreateRolePayload } from "../types/roles";
+import { MODULES_LIST } from "../data/modules.mock";
+import { addRoleSchema } from "../utils/roleValidation.utils";
+import { useCreateRole } from "../hooks/useCreateRole";
+import { Button } from "./Button";
+import { RoleDetailsCard } from "./RoleDetailsCard";
+import { RoleSummaryCard } from "./RoleSummaryCard";
+import { ModulePermissionsTable } from "./ModulePermissionsTable";
+import { FormFieldError } from "./FormFieldError";
 
 export const AddRoleForm: React.FC = () => {
   const navigate = useNavigate();
-  const [permissionError, setPermissionError] = useState<string>('');
 
-  // Default permissions: all unchecked
-  const defaultPermissions = useMemo(() => {
-    const map: Record<string, Record<PermissionAction, boolean>> = {};
-    INITIAL_MODULES_PERMISSIONS.forEach((mod) => {
-      map[mod.id] = {
-        view: false,
-        create: false,
-        edit: false,
-        delete: false,
-        manage: false,
-      };
-    });
-    return map;
-  }, []);
+  // TanStack Query custom mutation hook
+  const { mutate: createRole, isPending, error } = useCreateRole();
 
-  // React Hook Form
+  // Extract server error message if API fails
+  const serverErrorMessage = error?.response?.data?.message;
+
+  // Zero-render form brain: errors are no longer destructured here!
   const {
     register,
     control,
     setValue,
     handleSubmit,
-    formState: { errors },
   } = useForm<AddRoleFormValues>({
+    resolver: zodResolver(addRoleSchema),
     defaultValues: {
-      roleName: '',
-      description: '',
-      department: '',
-      permissions: defaultPermissions,
+      roleName: "",
+      description: "",
+      department: "",
+      permissions: {},
     },
-    mode: 'onTouched',
+    mode: "onTouched",
   });
-
-  // Live real-time reactive watch of permissions and department
-  const watchedPermissions = useWatch({
-    control,
-    name: 'permissions',
-    defaultValue: defaultPermissions,
-  });
-
-  const watchedDepartment = useWatch({
-    control,
-    name: 'department',
-    defaultValue: '',
-  });
-
-  // Live real-time statistics calculation
-  const { modulesSelectedCount, permissionsCount } = useMemo(() => {
-    let modCount = 0;
-    let permCount = 0;
-
-    Object.values(watchedPermissions || {}).forEach((actions) => {
-      let hasAny = false;
-      Object.values(actions || {}).forEach((enabled) => {
-        if (enabled) {
-          permCount += 1;
-          hasAny = true;
-        }
-      });
-      if (hasAny) {
-        modCount += 1;
-      }
-    });
-
-    return {
-      modulesSelectedCount: modCount,
-      permissionsCount: permCount,
-    };
-  }, [watchedPermissions]);
 
   // Handle Form Submission
   const onSubmit = (data: AddRoleFormValues) => {
-    // Validation: At least one module permission is compulsory
-    if (permissionsCount === 0) {
-      setPermissionError('Please select at least one module permission.');
-      return;
-    }
+    // Direct mapping from clean array state to API payload (guaranteed by TypeScript)
+    const formattedPermissions = Object.entries(data.permissions).map(
+      ([moduleName, actions]) => ({
+        module: moduleName,
+        actions,
+      }),
+    );
 
-    setPermissionError('');
-
-    // Transform: Include ONLY the modules that have at least 1 action enabled!
-    const formattedPermissions = Object.entries(data.permissions)
-      .map(([moduleId, actions]) => {
-        const enabledActions = (Object.entries(actions) as [PermissionAction, boolean][])
-          .filter(([, isEnabled]) => isEnabled)
-          .map(([action]) => action);
-
-        return {
-          module: moduleId,
-          actions: enabledActions,
-        };
-      })
-      .filter((item) => item.actions.length > 0); // Discard any modules with 0 permissions!
-
-    // Final clean payload - zero extra unselected modules, zero false flags
-    const apiPayload = {
+    const apiPayload: CreateRolePayload = {
       name: data.roleName.trim(),
-      description: data.description?.trim() || '',
+      description: data.description.trim(),
       department: data.department,
-      type: 'Custom',
-      status: 'Active',
+      type: "Custom",
+      status: "Active",
       permissions: formattedPermissions,
     };
 
-    // Clean DevTools console output
-    console.log('%c🚀 CREATE ROLE PAYLOAD (Ready for Server):', 'color: #2563EB; font-weight: bold; font-size: 13px;');
+    // Trigger TanStack Query mutation
     console.log(apiPayload);
+    
+    // createRole(apiPayload);
   };
+
+  console.log("render add role form");
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -127,15 +73,14 @@ export const AddRoleForm: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-6">
         {/* Left Column */}
         <div className="lg:col-span-3 bg-card border border-secondary rounded-2xl p-6 space-y-6 shadow-xs h-fit">
-          <RoleDetailsCard register={register} errors={errors} />
-          
+          <RoleDetailsCard register={register} control={control} />
+
           <div className="h-px bg-divider" />
 
+          {/* RoleSummaryCard isolates its own subscriptions via useWatch */}
           <RoleSummaryCard
-            modulesSelectedCount={modulesSelectedCount}
-            totalModulesCount={INITIAL_MODULES_PERMISSIONS.length}
-            permissionsCount={permissionsCount}
-            selectedDepartment={watchedDepartment}
+            control={control}
+            totalModulesCount={MODULES_LIST.length}
           />
         </div>
 
@@ -151,25 +96,28 @@ export const AddRoleForm: React.FC = () => {
           type="button"
           variant="secondary"
           icon={ArrowLeft}
-          onClick={() => navigate('/roles')}
+          onClick={() => navigate("/roles")}
         >
           Back to Roles
         </Button>
 
         <div className="flex items-center gap-4">
-          {/* Permission Error Message */}
-          {permissionError && (
+          {/* Isolated field error component for permissions */}
+          <FormFieldError control={control} name="permissions" />
+
+          {/* Server Error Message if API fails */}
+          {serverErrorMessage && (
             <p className="text-xs font-semibold text-red-500">
-              {permissionError}
+              {serverErrorMessage}
             </p>
           )}
 
-          <Button type="button" variant="secondary">
+          <Button type="button" variant="secondary" disabled={isPending}>
             Save as Draft
           </Button>
 
-          <Button type="submit" variant="primary">
-            Create Role
+          <Button type="submit" variant="primary" disabled={isPending}>
+            {isPending ? "Creating Role..." : "Create Role"}
           </Button>
         </div>
       </div>

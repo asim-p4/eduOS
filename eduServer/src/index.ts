@@ -3,6 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { connectDB } from "./config/mongodb.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
+import roleRoutes from "./routes/role.routes.js";
 
 const app = express();
 const PORT = process.env.PORT;
@@ -19,6 +20,8 @@ app.use(cookieParser());
 app.get("/health", (_req, res) => {
   res.status(200).json({ status: "ok", uptime: process.uptime() });
 });
+
+app.use("/roles", roleRoutes);
 
 app.use(errorHandler);
 

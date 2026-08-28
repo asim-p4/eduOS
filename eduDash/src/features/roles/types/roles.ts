@@ -1,4 +1,4 @@
-export type RoleType = 'System' | 'Custom';
+﻿export type RoleType = 'System' | 'Custom';
 export type RoleStatus = 'Active' | 'Inactive';
 
 export interface RoleItem {
@@ -38,18 +38,37 @@ export interface RolesKpiData {
 export type RoleTypeFilter = 'all' | 'system' | 'custom';
 export type RoleStatusFilter = 'all' | 'active' | 'inactive';
 
-// Screen 2: Add Role & Permissions Types
+// Screen 2: Add Role & Permissions Form Types
 export type PermissionAction = 'view' | 'create' | 'edit' | 'delete' | 'manage';
 
 export interface ModulePermission {
-  id: string;
   name: string;
-  actions: Record<PermissionAction, boolean>;
 }
 
-export interface AddRoleFormValues {
-  roleName: string;
-  description: string;
-  department: string;
-  permissions: Record<string, Record<PermissionAction, boolean>>;
+// API Network Contract Types
+export interface CreateRolePermissionItem {
+  module: string;
+  actions: PermissionAction[];
 }
+
+export interface CreateRolePayload {
+  name: string;
+  description?: string;
+  department: string;
+  type?: 'System' | 'Custom';
+  status?: 'Active' | 'Inactive';
+  permissions: CreateRolePermissionItem[];
+}
+
+export interface CreateRoleResponse {
+  status: string;
+  message: string;
+  data: RoleItem;
+}
+
+export interface ApiErrorResponse {
+  status: string;
+  message: string;
+}
+
+export type { AddRoleFormValues } from '../utils/roleValidation.utils';

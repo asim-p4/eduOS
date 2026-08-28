@@ -1,15 +1,22 @@
 ﻿import React from 'react';
-import { UseFormRegister, FieldErrors } from 'react-hook-form';
+import { UseFormRegister, Control, useFormState } from 'react-hook-form';
 import { ChevronDown } from 'lucide-react';
 import { AddRoleFormValues } from '../types/roles';
 import { DEPARTMENTS_LIST } from '../data/modules.mock';
+import { FormFieldError } from './FormFieldError';
 
 interface RoleDetailsCardProps {
   register: UseFormRegister<AddRoleFormValues>;
-  errors: FieldErrors<AddRoleFormValues>;
+  control: Control<AddRoleFormValues>;
 }
 
-export const RoleDetailsCard: React.FC<RoleDetailsCardProps> = ({ register, errors }) => {
+export const RoleDetailsCard: React.FC<RoleDetailsCardProps> = ({ register, control }) => {
+  // Subscribes ONLY to errors for roleName & department
+  const { errors } = useFormState({
+    control,
+    name: ['roleName', 'department'],
+  });
+
   return (
     <div className="space-y-6">
       {/* Section Header */}
@@ -31,11 +38,7 @@ export const RoleDetailsCard: React.FC<RoleDetailsCardProps> = ({ register, erro
           </label>
           <input
             type="text"
-            {...register('roleName', {
-              required: 'Role name is required',
-              validate: (val) =>
-                val.trim().length >= 3 || 'Role name must be at least 3 characters',
-            })}
+            {...register('roleName')}
             placeholder="e.g. Academic Coordinator"
             className={`w-full px-3.5 py-2 text-sm bg-card border rounded-xl text-content-body placeholder:text-content-subtle outline-none transition-colors ${
               errors.roleName
@@ -43,11 +46,7 @@ export const RoleDetailsCard: React.FC<RoleDetailsCardProps> = ({ register, erro
                 : 'border-divider focus:border-brand'
             }`}
           />
-          {errors.roleName && (
-            <p className="text-[11px] font-medium text-red-500 mt-1">
-              {errors.roleName.message}
-            </p>
-          )}
+          <FormFieldError control={control} name="roleName" className="mt-1" />
         </div>
 
         {/* Description */}
@@ -61,6 +60,7 @@ export const RoleDetailsCard: React.FC<RoleDetailsCardProps> = ({ register, erro
             placeholder="e.g. Academic operations & quality"
             className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
           />
+          <FormFieldError control={control} name="description" className="mt-1" />
         </div>
 
         {/* Department Select */}
@@ -70,7 +70,7 @@ export const RoleDetailsCard: React.FC<RoleDetailsCardProps> = ({ register, erro
           </label>
           <div className="relative">
             <select
-              {...register('department', { required: 'Department is required' })}
+              {...register('department')}
               defaultValue=""
               className={`w-full px-3.5 py-2 text-sm bg-card border rounded-xl text-content-body outline-none appearance-none transition-colors pr-9 cursor-pointer ${
                 errors.department
@@ -89,11 +89,7 @@ export const RoleDetailsCard: React.FC<RoleDetailsCardProps> = ({ register, erro
             </select>
             <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-content-subtle pointer-events-none" />
           </div>
-          {errors.department && (
-            <p className="text-[11px] font-medium text-red-500 mt-1">
-              {errors.department.message}
-            </p>
-          )}
+          <FormFieldError control={control} name="department" className="mt-1" />
         </div>
       </div>
     </div>

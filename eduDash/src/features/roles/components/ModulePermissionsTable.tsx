@@ -6,7 +6,7 @@ import {
   ModulePermission,
   PermissionAction,
 } from '../types/roles';
-import { INITIAL_MODULES_PERMISSIONS } from '../data/modules.mock';
+import { MODULES_LIST } from '../data/modules.mock';
 import { DataTable } from './DataTable';
 
 interface ModulePermissionsTableProps {
@@ -26,86 +26,68 @@ export const ModulePermissionsTable: React.FC<ModulePermissionsTableProps> = ({
   control,
   setValue,
 }) => {
-  // Live reactive watch of permissions using useWatch
+  // Live reactive watch of clean array-based permissions: { "Attendance": ["view", "edit"] }
   const permissions = useWatch({
     control,
     name: 'permissions',
-    defaultValue: {},
-  }) || {};
+  });
 
   // Check if all actions across all modules are selected
-  const isAllSelected = INITIAL_MODULES_PERMISSIONS.every((mod) =>
-    ACTIONS.every((act) => permissions[mod.id]?.[act] === true)
+  const isAllSelected = MODULES_LIST.every((mod) =>
+    ACTIONS.every((act) => permissions[mod.name]?.includes(act))
   );
 
+  console.log("rendering module permission");
+
   const handleSelectAllToggle = () => {
-    const nextState = !isAllSelected;
-    const updatedPermissions: Record<
-      string,
-      Record<PermissionAction, boolean>
-    > = {};
+    if (isAllSelected) {
+      // Clear all: reset back to clean empty object silently
+      setValue('permissions', {});
+      return;
+    }
 
-    INITIAL_MODULES_PERMISSIONS.forEach((mod) => {
-      updatedPermissions[mod.id] = {
-        view: nextState,
-        create: nextState,
-        edit: nextState,
-        delete: nextState,
-        manage: nextState,
-      };
+    // Select all: set each module to have all 5 actions silently
+    const updatedPermissions: Record<string, PermissionAction[]> = {};
+    MODULES_LIST.forEach((mod) => {
+      updatedPermissions[mod.name] = [...ACTIONS];
     });
 
-    setValue('permissions', updatedPermissions, {
-      shouldDirty: true,
-      shouldTouch: true,
-      shouldValidate: true,
-    });
+    setValue('permissions', updatedPermissions);
   };
 
   const handlePermissionChange = (
-    moduleId: string,
+    moduleName: string,
     action: PermissionAction,
     checked: boolean
   ) => {
-    const currentModulePerms = permissions[moduleId] || {
-      view: false,
-      create: false,
-      edit: false,
-      delete: false,
-      manage: false,
-    };
+    const currentActions = new Set<PermissionAction>(permissions[moduleName]);
 
-    const updatedModule = {
-      ...currentModulePerms,
-      [action]: checked,
-    };
-
-    // 1. If any action (create, edit, delete, manage) is enabled, auto-include view
-    if (checked && action !== 'view') {
-      updatedModule.view = true;
-    }
-
-    // 2. If view is unchecked, disable all dependent actions as well
-    if (!checked && action === 'view') {
-      updatedModule.create = false;
-      updatedModule.edit = false;
-      updatedModule.delete = false;
-      updatedModule.manage = false;
-    }
-
-    // Update entire permissions object so parent form instantly recalculates stats
-    setValue(
-      'permissions',
-      {
-        ...permissions,
-        [moduleId]: updatedModule,
-      },
-      {
-        shouldDirty: true,
-        shouldTouch: true,
-        shouldValidate: true,
+    if (checked) {
+      currentActions.add(action);
+      // 1. If any action is enabled, auto-include view
+      if (action !== 'view') {
+        currentActions.add('view');
       }
-    );
+    } else {
+      // 2. If view is unchecked, disable all dependent actions for this module
+      if (action === 'view') {
+        currentActions.clear();
+      } else {
+        currentActions.delete(action);
+      }
+    }
+
+    const updatedPermissions = { ...permissions };
+
+    // Only keep module in state if it has at least 1 active action
+    if (currentActions.size > 0) {
+      updatedPermissions[moduleName] = Array.from(currentActions);
+    } else {
+      delete updatedPermissions[moduleName];
+    }
+
+    // Silent update: updates permissions without running Zod or triggering error subscribers!
+    setValue('permissions', updatedPermissions);
   };
 
   // Dynamic TanStack Table Columns
@@ -126,8 +108,8 @@ export const ModulePermissionsTable: React.FC<ModulePermissionsTableProps> = ({
         <div className="text-center uppercase">{action}</div>
       ),
       cell: ({ row }) => {
-        const modId = row.original.id;
-        const isChecked = !!permissions[modId]?.[action];
+        const modName = row.original.name;
+        const isChecked = !!permissions[modName]?.includes(action);
 
         return (
           <div className="text-center">
@@ -135,7 +117,7 @@ export const ModulePermissionsTable: React.FC<ModulePermissionsTableProps> = ({
               type="checkbox"
               checked={isChecked}
               onChange={(e) =>
-                handlePermissionChange(modId, action, e.target.checked)
+                handlePermissionChange(modName, action, e.target.checked)
               }
               className="w-4 h-4 rounded text-brand focus:ring-0 border-divider accent-brand cursor-pointer"
             />
@@ -174,11 +156,11 @@ export const ModulePermissionsTable: React.FC<ModulePermissionsTableProps> = ({
         </label>
       </div>
 
-      {/* Dynamic TanStack DataTable */}
+      {/* Dynamic TanStack DataTable using MODULES_LIST directly */}
       <div className="px-5 pb-5">
         <DataTable
           columns={columns}
-          data={INITIAL_MODULES_PERMISSIONS}
+          data={MODULES_LIST}
           emptyMessage="No modules available."
         />
       </div>
