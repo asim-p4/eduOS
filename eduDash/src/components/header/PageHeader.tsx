@@ -1,12 +1,12 @@
-import React from 'react';
+﻿import React from 'react';
 
-interface RolesHeaderProps {
+interface PageHeaderProps {
   title: string;
   subtitle: string;
   children?: React.ReactNode;
 }
 
-export const RolesHeader: React.FC<RolesHeaderProps> = ({
+export const PageHeader: React.FC<PageHeaderProps> = ({
   title,
   subtitle,
   children,

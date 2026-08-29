@@ -3,7 +3,7 @@ import { UseFormRegister, Control, useFormState } from 'react-hook-form';
 import { ChevronDown } from 'lucide-react';
 import { AddRoleFormValues } from '../types/roles';
 import { useDepartments } from '../hooks/useDepartments';
-import { FormFieldError } from './FormFieldError';
+import { FormFieldError } from '@/components/common/FormFieldError';
 
 interface RoleDetailsCardProps {
   register: UseFormRegister<AddRoleFormValues>;

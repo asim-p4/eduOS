@@ -1,7 +1,8 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+﻿import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { DashboardLayout } from '@/app/layouts/DashboardLayout';
 import { RolesPage } from '@/features/roles/pages/RolesPage';
 import { AddRolePage } from '@/features/roles/pages/AddRolePage';
+import { NewAdmissionPage } from '@/features/admissions/pages/NewAdmissionPage';
 import { DashboardView } from '@/features/dashboard/components/DashboardView';
 
 export const router = createBrowserRouter([
@@ -18,8 +19,8 @@ export const router = createBrowserRouter([
         element: <AddRolePage />,
       },
       {
-        path: '*',
-        element: <DashboardView />,
+        path: 'admissions',
+        element: <NewAdmissionPage />,
       },
     ],
   },

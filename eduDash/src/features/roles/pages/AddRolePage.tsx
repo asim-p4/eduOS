@@ -1,8 +1,8 @@
-import React from "react";
+﻿import React from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { RolesHeader } from "../components/RolesHeader";
-import { Button } from "../components/Button";
+import { PageHeader } from "@/components/header/PageHeader";
+import { Button } from "@/components/common/Button";
 import { AddRoleForm } from "../components/AddRoleForm";
 
 export const AddRolePage: React.FC = () => {
@@ -11,7 +11,7 @@ export const AddRolePage: React.FC = () => {
   return (
     <div className="bg-app space-y-6">
       {/* 1. Header with "Back to Roles" Button */}
-      <RolesHeader
+      <PageHeader
         title="Add Role & Permissions"
         subtitle="Define the role, choose a dashboard, then control exactly what the role can access."
       >
@@ -23,7 +23,7 @@ export const AddRolePage: React.FC = () => {
         >
           Back to Roles
         </Button>
-      </RolesHeader>
+      </PageHeader>
 
       {/* 2. Isolated Form Component */}
       <AddRoleForm />

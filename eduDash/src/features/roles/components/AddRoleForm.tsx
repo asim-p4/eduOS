@@ -8,11 +8,11 @@ import { AddRoleFormValues, CreateRolePayload } from "../types/roles";
 import { useModules } from "../hooks/useModules";
 import { addRoleSchema } from "../utils/roleValidation.utils";
 import { useCreateRole } from "../hooks/useCreateRole";
-import { Button } from "./Button";
+import { Button } from "@/components/common/Button";
 import { RoleDetailsCard } from "./RoleDetailsCard";
 import { RoleSummaryCard } from "./RoleSummaryCard";
 import { ModulePermissionsTable } from "./ModulePermissionsTable";
-import { FormFieldError } from "./FormFieldError";
+import { FormFieldError } from "@/components/common/FormFieldError";
 
 export const AddRoleForm: React.FC = () => {
   const navigate = useNavigate();

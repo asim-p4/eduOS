@@ -24,7 +24,7 @@ export const FormFieldError = <TFieldValues extends FieldValues>({
   if (!errorMessage) {
     return null;
   }
-console.log("renering error");
+  console.log("renering error");
 
   return (
     <p className={`text-xs font-semibold text-red-500 ${className}`}>

@@ -4,8 +4,8 @@ import { Search, Plus } from 'lucide-react';
 import { RolesKpiData } from '../types/roles';
 import { useRoles } from '../hooks/useRoles';
 import { useModules } from '../hooks/useModules';
-import { RolesHeader } from '../components/RolesHeader';
-import { Button } from '../components/Button';
+import { PageHeader } from '@/components/header/PageHeader';
+import { Button } from '@/components/common/Button';
 import { RolesKpiGrid } from '../components/RolesKpiGrid';
 import { RolesTableCard } from '../components/RolesTableCard';
 
@@ -54,7 +54,7 @@ export const RolesPage: React.FC = () => {
   return (
     <div className="bg-app space-y-5">
       {/* 1. Dynamic Header with Search & Reusable Button */}
-      <RolesHeader
+      <PageHeader
         title="Roles & Permissions"
         subtitle="Create, manage and review role-based access across EduOS."
       >
@@ -72,7 +72,7 @@ export const RolesPage: React.FC = () => {
         <Button variant="primary" icon={Plus} onClick={handleAddRole}>
           Add Role
         </Button>
-      </RolesHeader>
+      </PageHeader>
 
       {/* 2. Dynamic KPI Metric Cards */}
       <RolesKpiGrid kpi={kpiData} />
