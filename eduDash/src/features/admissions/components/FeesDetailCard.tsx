@@ -42,7 +42,7 @@ export const FeesDetailCard: React.FC<FeesDetailCardProps> = ({
           <input
             type="text"
             {...register('totalFees')}
-            placeholder="Enter total fees (e.g. 50,000)"
+            placeholder="Enter total fees (e.g. 50000 or 50,000)"
             className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
           />
           <FormFieldError control={control} name="totalFees" className="mt-1" />
@@ -64,6 +64,7 @@ export const FeesDetailCard: React.FC<FeesDetailCardProps> = ({
             </select>
             <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-content-subtle pointer-events-none" />
           </div>
+          <FormFieldError control={control} name="anyDiscount" className="mt-1" />
         </div>
       </div>
 
@@ -81,6 +82,7 @@ export const FeesDetailCard: React.FC<FeesDetailCardProps> = ({
               placeholder="Enter Percentage (e.g. 10)"
               className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
             />
+            <FormFieldError control={control} name="discountPercentage" className="mt-1" />
           </div>
 
           {/* Reason for Discount */}
@@ -94,6 +96,7 @@ export const FeesDetailCard: React.FC<FeesDetailCardProps> = ({
               placeholder="Enter reason (e.g. Sibling discount)"
               className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
             />
+            <FormFieldError control={control} name="discountReason" className="mt-1" />
           </div>
         </div>
       )}

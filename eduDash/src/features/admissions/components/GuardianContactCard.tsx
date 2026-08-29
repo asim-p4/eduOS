@@ -52,6 +52,7 @@ export const GuardianContactCard: React.FC<GuardianContactCardProps> = ({
             placeholder="Enter mother name"
             className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
           />
+          <FormFieldError control={control} name="motherName" className="mt-1" />
         </div>
 
         {/* Primary Guardian (Simple Text Input) */}
@@ -124,6 +125,7 @@ export const GuardianContactCard: React.FC<GuardianContactCardProps> = ({
             placeholder="Enter occupation"
             className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
           />
+          <FormFieldError control={control} name="occupation" className="mt-1" />
         </div>
       </div>
 
@@ -162,6 +164,7 @@ export const GuardianContactCard: React.FC<GuardianContactCardProps> = ({
             placeholder="Same as student / enter address"
             className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
           />
+          <FormFieldError control={control} name="guardianAddress" className="mt-1" />
         </div>
       </div>
 

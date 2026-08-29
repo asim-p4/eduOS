@@ -5,6 +5,7 @@ import { connectDB } from "./config/mongodb.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 import roleRoutes from "./routes/role.routes.js";
 import systemRoutes from "./routes/system.routes.js";
+import admissionRoutes from "./routes/admission.routes.js";
 
 const app = express();
 const PORT = process.env.PORT;
@@ -27,6 +28,9 @@ app.use("/roles", roleRoutes);
 
 // System domain routes (Departments & Modules CRUD)
 app.use("/system", systemRoutes);
+
+// Admissions domain routes
+app.use("/admissions", admissionRoutes);
 
 app.use(errorHandler);
 

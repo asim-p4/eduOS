@@ -2,6 +2,7 @@
 import { UseFormRegister, Control } from 'react-hook-form';
 import { ChevronDown } from 'lucide-react';
 import { AdmissionFormValues } from '../types/admissions';
+import { FormFieldError } from '@/components/common/FormFieldError';
 
 interface PreviousEducationCardProps {
   register: UseFormRegister<AdmissionFormValues>;
@@ -13,6 +14,7 @@ const YES_NO_OPTIONS = ['No', 'Yes'];
 
 export const PreviousEducationCard: React.FC<PreviousEducationCardProps> = ({
   register,
+  control,
 }) => {
   return (
     <div className="bg-card border border-divider rounded-2xl p-6 space-y-6 shadow-xs">
@@ -39,6 +41,7 @@ export const PreviousEducationCard: React.FC<PreviousEducationCardProps> = ({
             placeholder="Enter previous school"
             className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
           />
+          <FormFieldError control={control} name="previousSchool" className="mt-1" />
         </div>
 
         {/* Previous Class */}
@@ -52,6 +55,7 @@ export const PreviousEducationCard: React.FC<PreviousEducationCardProps> = ({
             placeholder="e.g. Grade 1"
             className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
           />
+          <FormFieldError control={control} name="previousClass" className="mt-1" />
         </div>
 
         {/* Last Result */}
@@ -65,6 +69,7 @@ export const PreviousEducationCard: React.FC<PreviousEducationCardProps> = ({
             placeholder="Enter % / grade"
             className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
           />
+          <FormFieldError control={control} name="lastResult" className="mt-1" />
         </div>
 
         {/* School Leaving Certificate */}
@@ -87,6 +92,7 @@ export const PreviousEducationCard: React.FC<PreviousEducationCardProps> = ({
             </select>
             <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-content-subtle pointer-events-none" />
           </div>
+          <FormFieldError control={control} name="schoolLeavingCertificate" className="mt-1" />
         </div>
       </div>
 
@@ -111,6 +117,7 @@ export const PreviousEducationCard: React.FC<PreviousEducationCardProps> = ({
             </select>
             <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-content-subtle pointer-events-none" />
           </div>
+          <FormFieldError control={control} name="transportRequired" className="mt-1" />
         </div>
 
         {/* Sibling in School */}
@@ -132,6 +139,7 @@ export const PreviousEducationCard: React.FC<PreviousEducationCardProps> = ({
             </select>
             <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-content-subtle pointer-events-none" />
           </div>
+          <FormFieldError control={control} name="siblingInSchool" className="mt-1" />
         </div>
 
         {/* Sibling Student ID */}
@@ -145,6 +153,7 @@ export const PreviousEducationCard: React.FC<PreviousEducationCardProps> = ({
             placeholder="Enter sibling student ID"
             className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
           />
+          <FormFieldError control={control} name="siblingStudentId" className="mt-1" />
         </div>
 
         {/* Preferred Section */}
@@ -158,6 +167,7 @@ export const PreviousEducationCard: React.FC<PreviousEducationCardProps> = ({
             placeholder="e.g. Section A"
             className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
           />
+          <FormFieldError control={control} name="preferredSection" className="mt-1" />
         </div>
       </div>
 
@@ -172,6 +182,7 @@ export const PreviousEducationCard: React.FC<PreviousEducationCardProps> = ({
           placeholder="Enter note for admissions team"
           className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
         />
+        <FormFieldError control={control} name="internalAdmissionNote" className="mt-1" />
       </div>
     </div>
   );

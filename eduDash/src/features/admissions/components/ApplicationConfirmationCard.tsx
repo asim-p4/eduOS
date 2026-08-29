@@ -1,15 +1,18 @@
 ﻿import React from 'react';
-import { UseFormRegister } from 'react-hook-form';
+import { UseFormRegister, Control } from 'react-hook-form';
 import { AdmissionFormValues } from '../types/admissions';
+import { FormFieldError } from '@/components/common/FormFieldError';
 import { Button } from '@/components/common/Button';
 
 interface ApplicationConfirmationCardProps {
   register: UseFormRegister<AdmissionFormValues>;
+  control: Control<AdmissionFormValues>;
   isSubmitting?: boolean;
 }
 
 export const ApplicationConfirmationCard: React.FC<ApplicationConfirmationCardProps> = ({
   register,
+  control,
   isSubmitting = false,
 }) => {
   return (
@@ -21,31 +24,35 @@ export const ApplicationConfirmationCard: React.FC<ApplicationConfirmationCardPr
         </h2>
       </div>
 
-      {/* Consent Checkboxes */}
-      <div className="space-y-2.5">
-        <label className="flex items-center gap-2 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            {...register('guardianConsentReviewed')}
-            defaultChecked
-            className="w-4 h-4 rounded text-brand focus:ring-0 border-divider accent-brand cursor-pointer"
-          />
-          <span className="text-xs font-medium text-content-body">
-            Guardian information has been reviewed and consent obtained.
-          </span>
-        </label>
+      {/* Consent Checkboxes (Both Mandatory) */}
+      <div className="space-y-3">
+        <div>
+          <label className="flex items-center gap-2 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              {...register('guardianConsentReviewed')}
+              className="w-4 h-4 rounded text-brand focus:ring-0 border-divider accent-brand cursor-pointer"
+            />
+            <span className="text-xs font-medium text-content-body">
+              Guardian information has been reviewed and consent obtained. <span className="text-red-500">*</span>
+            </span>
+          </label>
+          <FormFieldError control={control} name="guardianConsentReviewed" className="mt-1" />
+        </div>
 
-        <label className="flex items-center gap-2 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            {...register('sendAcknowledgement')}
-            defaultChecked
-            className="w-4 h-4 rounded text-brand focus:ring-0 border-divider accent-brand cursor-pointer"
-          />
-          <span className="text-xs font-medium text-content-body">
-            Send application acknowledgement to guardian after creation.
-          </span>
-        </label>
+        <div>
+          <label className="flex items-center gap-2 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              {...register('sendAcknowledgement')}
+              className="w-4 h-4 rounded text-brand focus:ring-0 border-divider accent-brand cursor-pointer"
+            />
+            <span className="text-xs font-medium text-content-body">
+              Send application acknowledgement to guardian after creation. <span className="text-red-500">*</span>
+            </span>
+          </label>
+          <FormFieldError control={control} name="sendAcknowledgement" className="mt-1" />
+        </div>
       </div>
 
       {/* Bottom Actions Bar */}

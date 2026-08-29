@@ -168,9 +168,10 @@ export const StudentInfoCard: React.FC<StudentInfoCardProps> = ({
           <input
             type="text"
             {...register('mobileNumber')}
-            placeholder="Optional"
+            placeholder="Optional (e.g. +92 300 1234567)"
             className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
           />
+          <FormFieldError control={control} name="mobileNumber" className="mt-1" />
         </div>
 
         {/* Blood Group */}
@@ -193,6 +194,7 @@ export const StudentInfoCard: React.FC<StudentInfoCardProps> = ({
             </select>
             <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-content-subtle pointer-events-none" />
           </div>
+          <FormFieldError control={control} name="bloodGroup" className="mt-1" />
         </div>
 
         {/* Dynamic City Dropdown (Populated by country-state-city) */}
@@ -239,6 +241,7 @@ export const StudentInfoCard: React.FC<StudentInfoCardProps> = ({
             </select>
             <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-content-subtle pointer-events-none" />
           </div>
+          <FormFieldError control={control} name="nationality" className="mt-1" />
         </div>
       </div>
 
