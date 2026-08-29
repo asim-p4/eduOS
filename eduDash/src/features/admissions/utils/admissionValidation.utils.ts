@@ -54,6 +54,14 @@ export const admissionSchema = z.object({
   bloodGroup: z.string(),
   city: z.string().trim().min(1, 'City is required'),
   nationality: z.string().trim().min(1, 'Nationality is required'),
+  studentEmail: z
+    .string()
+    .trim()
+    .min(1, 'Student email is required')
+    .refine((val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
+      message: 'Invalid email address',
+    }),
+  studentRole: z.string().trim().min(1, 'Role is required'),
   address: z.string().trim().min(5, 'Address is required'),
   specialSupportRequired: z.boolean(),
 

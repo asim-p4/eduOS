@@ -4,6 +4,7 @@ import { ChevronDown, Upload, CheckCircle2 } from 'lucide-react';
 import { Country, City } from 'country-state-city';
 import { AdmissionFormValues } from '../types/admissions';
 import { formatCnicString } from '../utils/admissionValidation.utils';
+import { useRoles } from '@/features/roles/hooks/useRoles';
 import { FormFieldError } from '@/components/common/FormFieldError';
 import { DatePicker } from '@/components/common/DatePicker';
 
@@ -27,6 +28,9 @@ export const StudentInfoCard: React.FC<StudentInfoCardProps> = ({
 }) => {
   const [photoName, setPhotoName] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Live roles fetched directly from the Roles API via useRoles() hook
+  const { data: roles = [] } = useRoles();
 
   // Watch selected nationality / country dynamically
   const nationality = useWatch({
@@ -238,7 +242,52 @@ export const StudentInfoCard: React.FC<StudentInfoCardProps> = ({
         </div>
       </div>
 
-      {/* Row 3: Address (3 cols) + Student Photo Card (1 col) */}
+      {/* Row 3: Student Email & Student Role (Both Mandatory) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* Student Email */}
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-content-main">
+            Student Email <span className="text-red-500">*</span>
+          </label>
+          <input
+            type="email"
+            {...register('studentEmail')}
+            placeholder="e.g. student@eduos.com"
+            className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body placeholder:text-content-subtle outline-none focus:border-brand transition-colors"
+          />
+          <FormFieldError control={control} name="studentEmail" className="mt-1" />
+        </div>
+
+        {/* Student Role Select (Live from Backend Roles API) */}
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-content-main">
+            Role <span className="text-red-500">*</span>
+          </label>
+          <div className="relative">
+            <select
+              {...register('studentRole')}
+              defaultValue="Student"
+              className="w-full px-3.5 py-2 text-sm bg-card border border-divider rounded-xl text-content-body outline-none appearance-none transition-colors pr-9 cursor-pointer focus:border-brand"
+            >
+              <option value="" disabled>
+                Select role...
+              </option>
+              {roles.map((r) => (
+                <option key={r.id} value={r.name}>
+                  {r.name}
+                </option>
+              ))}
+              {!roles.some((r) => r.name.toLowerCase() === 'student') && (
+                <option value="Student">Student</option>
+              )}
+            </select>
+            <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-content-subtle pointer-events-none" />
+          </div>
+          <FormFieldError control={control} name="studentRole" className="mt-1" />
+        </div>
+      </div>
+
+      {/* Row 4: Address (3 cols) + Student Photo Card (1 col) */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
         {/* Address */}
         <div className="md:col-span-3 space-y-1.5">
