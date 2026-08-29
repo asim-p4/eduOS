@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import {
   useReactTable,
   getCoreRowModel,
@@ -6,26 +6,33 @@ import {
   getPaginationRowModel,
   ColumnFiltersState,
 } from '@tanstack/react-table';
-import { MOCK_ROLES_LIST } from '../data/roles.mock';
-import { RoleTypeFilter, RoleStatusFilter } from '../types/roles';
+import { RoleItem, RoleTypeFilter, RoleStatusFilter } from '../types/roles';
 import { rolesColumns } from './roles.columns';
 import { RolesTableFilter } from './RolesTableFilter';
 import { DataTable } from './DataTable';
 import { RolesPagination } from './RolesPagination';
 
 interface RolesTableCardProps {
+  roles: RoleItem[];
   globalFilter: string;
+  isLoading?: boolean;
 }
 
-export const RolesTableCard: React.FC<RolesTableCardProps> = ({ globalFilter }) => {
+export const RolesTableCard: React.FC<RolesTableCardProps> = ({
+  roles,
+  globalFilter,
+  isLoading = false,
+}) => {
+  // console.log(roles);
+  
   // TanStack Column & Status Filters
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [typeFilter, setTypeFilter] = useState<RoleTypeFilter>('all');
   const [statusFilter, setStatusFilter] = useState<RoleStatusFilter>('all');
 
-  // TanStack Table Instance
+  // TanStack Table Instance with Live Server Data
   const table = useReactTable({
-    data: MOCK_ROLES_LIST,
+    data: roles,
     columns: rolesColumns,
     state: {
       globalFilter,
@@ -85,21 +92,29 @@ export const RolesTableCard: React.FC<RolesTableCardProps> = ({ globalFilter }) 
         onStatusFilterToggle={handleStatusFilterToggle}
       />
 
-      {/* 2. Direct DataTable - No unnecessary wrapper */}
-      <DataTable
-        table={table}
-        emptyMessage="No roles found matching your search or filters."
-      />
+      {/* 2. Direct DataTable - with loading state */}
+      {isLoading ? (
+        <div className="py-12 text-center text-sm font-medium text-content-subtle">
+          Loading roles from server...
+        </div>
+      ) : (
+        <DataTable
+          table={table}
+          emptyMessage="No roles found matching your search or filters."
+        />
+      )}
 
       {/* 3. Pagination Footer - Powered by TanStack */}
-      <RolesPagination
-        currentCount={table.getRowModel().rows.length}
-        totalCount={table.getFilteredRowModel().rows.length}
-        canPreviousPage={table.getCanPreviousPage()}
-        canNextPage={table.getCanNextPage()}
-        onPreviousPage={() => table.previousPage()}
-        onNextPage={() => table.nextPage()}
-      />
+      {!isLoading && (
+        <RolesPagination
+          currentCount={table.getRowModel().rows.length}
+          totalCount={table.getFilteredRowModel().rows.length}
+          canPreviousPage={table.getCanPreviousPage()}
+          canNextPage={table.getCanNextPage()}
+          onPreviousPage={() => table.previousPage()}
+          onNextPage={() => table.nextPage()}
+        />
+      )}
     </div>
   );
 };

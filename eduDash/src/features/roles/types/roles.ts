@@ -66,6 +66,52 @@ export interface CreateRoleResponse {
   data: RoleItem;
 }
 
+export interface ServerRoleItem {
+  _id: string;
+  name: string;
+  description: string;
+  department: string;
+  type: RoleType;
+  status: RoleStatus;
+  usersCount: number;
+  permissions: CreateRolePermissionItem[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface GetRolesResponse {
+  status: string;
+  results: number;
+  data: ServerRoleItem[];
+}
+
+// System API Types (Departments & Modules)
+export interface DepartmentItem {
+  _id: string;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface GetDepartmentsResponse {
+  status: string;
+  results: number;
+  data: DepartmentItem[];
+}
+
+export interface SystemModuleItem {
+  _id: string;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface GetModulesResponse {
+  status: string;
+  results: number;
+  data: SystemModuleItem[];
+}
+
 export interface ApiErrorResponse {
   status: string;
   message: string;

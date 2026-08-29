@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { LucideIcon } from 'lucide-react';
 
 interface RolesKpiCardProps {
@@ -6,28 +6,19 @@ interface RolesKpiCardProps {
   value: number | string;
   subtitle: string;
   icon: LucideIcon;
-  accent: 'blue' | 'green' | 'purple' | 'amber';
+  iconColor: string;
 }
-
-const ACCENT_COLORS = {
-  blue: 'text-blue-600',
-  green: 'text-emerald-600',
-  purple: 'text-purple-600',
-  amber: 'text-amber-500',
-};
 
 export const RolesKpiCard: React.FC<RolesKpiCardProps> = ({
   title,
   value,
   subtitle,
   icon: Icon,
-  accent,
+  iconColor,
 }) => {
-  const iconColor = ACCENT_COLORS[accent];
-
   return (
-    <div className="p-5 bg-card  border border-secondary rounded-2xl flex flex-col justify-between transition-all hover:shadow-xs">
-      {/* Top Row: Title + Colored Corner Icon */}
+    <div className="p-5 bg-card border border-secondary rounded-2xl flex flex-col justify-between transition-all hover:shadow-xs">
+      {/* Top Row: Title + Direct Color Icon */}
       <div className="flex items-start justify-between gap-2">
         <span className="text-xs font-semibold tracking-wider text-content-muted uppercase">
           {title}

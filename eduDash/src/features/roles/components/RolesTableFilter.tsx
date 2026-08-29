@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { RoleTypeFilter, RoleStatusFilter } from '../types/roles';
 
 interface RolesTableFilterProps {
@@ -20,7 +20,6 @@ export const RolesTableFilter: React.FC<RolesTableFilterProps> = ({
   onTypeFilterChange,
   onStatusFilterToggle,
 }) => {
-  const isTypeActive = (type: RoleTypeFilter) => typeFilter === type;
   const isActiveOnly = statusFilter === 'active';
 
   return (
@@ -42,10 +41,11 @@ export const RolesTableFilter: React.FC<RolesTableFilterProps> = ({
             const nextType = typeFilter === 'all' ? 'system' : typeFilter === 'system' ? 'custom' : 'all';
             onTypeFilterChange(nextType);
           }}
-          className={`px-3.5 py-1.5 text-xs font-semibold rounded-xl border transition-colors outline-none focus:outline-none ${typeFilter === 'all'
-            ? 'bg-card border-divider text-content-body hover:bg-hoverbg'
-            : 'bg-brand-bg border-brand/20 text-brand'
-            }`}
+          className={`px-3.5 py-1.5 text-xs font-semibold rounded-xl border transition-colors outline-none focus:outline-none ${
+            typeFilter === 'all'
+              ? 'bg-card border-divider text-content-body hover:bg-hoverbg'
+              : 'bg-brand-bg border-brand/20 text-brand'
+          }`}
         >
           {typeFilter === 'all' ? 'All types' : typeFilter === 'system' ? 'System only' : 'Custom only'}
         </button>
@@ -54,10 +54,11 @@ export const RolesTableFilter: React.FC<RolesTableFilterProps> = ({
         <button
           type="button"
           onClick={onStatusFilterToggle}
-          className={`px-3.5 py-1.5 text-xs font-semibold rounded-xl border transition-colors outline-none focus:outline-none ${isActiveOnly
-            ? 'bg-brand-bg border-brand/20 text-brand'
-            : 'bg-card border-divider text-content-body hover:bg-hoverbg'
-            }`}
+          className={`px-3.5 py-1.5 text-xs font-semibold rounded-xl border transition-colors outline-none focus:outline-none ${
+            isActiveOnly
+              ? 'bg-brand-bg border-brand/20 text-brand'
+              : 'bg-card border-divider text-content-body hover:bg-hoverbg'
+          }`}
         >
           Active only
         </button>

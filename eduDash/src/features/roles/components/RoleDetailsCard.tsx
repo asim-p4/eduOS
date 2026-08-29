@@ -2,7 +2,7 @@
 import { UseFormRegister, Control, useFormState } from 'react-hook-form';
 import { ChevronDown } from 'lucide-react';
 import { AddRoleFormValues } from '../types/roles';
-import { DEPARTMENTS_LIST } from '../data/modules.mock';
+import { useDepartments } from '../hooks/useDepartments';
 import { FormFieldError } from './FormFieldError';
 
 interface RoleDetailsCardProps {
@@ -11,6 +11,9 @@ interface RoleDetailsCardProps {
 }
 
 export const RoleDetailsCard: React.FC<RoleDetailsCardProps> = ({ register, control }) => {
+  // Live departments fetched via useDepartments() hook
+  const { data: departments = [] } = useDepartments();
+
   // Subscribes ONLY to errors for roleName & department
   const { errors } = useFormState({
     control,
@@ -81,7 +84,7 @@ export const RoleDetailsCard: React.FC<RoleDetailsCardProps> = ({ register, cont
               <option value="" disabled>
                 Select department...
               </option>
-              {DEPARTMENTS_LIST.map((dept) => (
+              {departments.map((dept) => (
                 <option key={dept} value={dept}>
                   {dept}
                 </option>

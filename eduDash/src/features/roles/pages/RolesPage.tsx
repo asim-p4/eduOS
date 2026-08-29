@@ -1,18 +1,54 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Search, Plus } from "lucide-react";
-import { MOCK_ROLES_KPI } from "../data/roles.mock";
-import { RolesHeader } from "../components/RolesHeader";
-import { Button } from "../components/Button";
-import { RolesKpiGrid } from "../components/RolesKpiGrid";
-import { RolesTableCard } from "../components/RolesTableCard";
+﻿import React, { useState, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Search, Plus } from 'lucide-react';
+import { RolesKpiData } from '../types/roles';
+import { useRoles } from '../hooks/useRoles';
+import { useModules } from '../hooks/useModules';
+import { RolesHeader } from '../components/RolesHeader';
+import { Button } from '../components/Button';
+import { RolesKpiGrid } from '../components/RolesKpiGrid';
+import { RolesTableCard } from '../components/RolesTableCard';
 
 export const RolesPage: React.FC = () => {
   const navigate = useNavigate();
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  // Live TanStack Query hooks (roles & modules)
+  const { data: roles = [], isLoading } = useRoles();
+  const { data: modules = [] } = useModules();
+
+  // Dynamically compute KPI data directly from server state
+  const kpiData = useMemo<RolesKpiData>(() => {
+    const systemCount = roles.filter((r) => r.type === 'System').length;
+    const customCount = roles.filter((r) => r.type === 'Custom').length;
+    const assignedUsers = roles.reduce(
+      (sum, r) => sum + (r.usersCount || 0),
+      0
+    );
+
+    return {
+      totalRoles: {
+        count: roles.length,
+        systemCount,
+        customCount,
+      },
+      assignedUsers: {
+        count: assignedUsers,
+        subtitle: 'Across active roles',
+      },
+      permissionModules: {
+        count: modules.length || 18,
+        subtitle: 'Role-enabled modules',
+      },
+      customRoles: {
+        count: customCount,
+        subtitle: 'Editable by Super Admin',
+      },
+    };
+  }, [roles, modules]);
 
   const handleAddRole = () => {
-    navigate("/roles/create");
+    navigate('/roles/create');
   };
 
   return (
@@ -38,11 +74,11 @@ export const RolesPage: React.FC = () => {
         </Button>
       </RolesHeader>
 
-      {/* 2. KPI Metric Cards */}
-      <RolesKpiGrid kpi={MOCK_ROLES_KPI} />
+      {/* 2. Dynamic KPI Metric Cards */}
+      <RolesKpiGrid kpi={kpiData} />
 
-      {/* 3. Isolated Roles Table Card (Includes filters, table, and pagination) */}
-      <RolesTableCard globalFilter={searchQuery} />
+      {/* 3. Isolated Roles Table Card (Includes live data, filters, and pagination) */}
+      <RolesTableCard roles={roles} globalFilter={searchQuery} isLoading={isLoading} />
     </div>
   );
 };

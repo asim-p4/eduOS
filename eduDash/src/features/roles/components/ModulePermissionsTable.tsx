@@ -6,7 +6,7 @@ import {
   ModulePermission,
   PermissionAction,
 } from '../types/roles';
-import { MODULES_LIST } from '../data/modules.mock';
+import { useModules } from '../hooks/useModules';
 import { DataTable } from './DataTable';
 
 interface ModulePermissionsTableProps {
@@ -26,6 +26,9 @@ export const ModulePermissionsTable: React.FC<ModulePermissionsTableProps> = ({
   control,
   setValue,
 }) => {
+  // Live system modules from backend API
+  const { data: modules = [] } = useModules();
+
   // Live reactive watch of clean array-based permissions: { "Attendance": ["view", "edit"] }
   const permissions = useWatch({
     control,
@@ -33,7 +36,7 @@ export const ModulePermissionsTable: React.FC<ModulePermissionsTableProps> = ({
   });
 
   // Check if all actions across all modules are selected
-  const isAllSelected = MODULES_LIST.every((mod) =>
+  const isAllSelected = modules.length > 0 && modules.every((mod) =>
     ACTIONS.every((act) => permissions[mod.name]?.includes(act))
   );
 
@@ -48,7 +51,7 @@ export const ModulePermissionsTable: React.FC<ModulePermissionsTableProps> = ({
 
     // Select all: set each module to have all 5 actions silently
     const updatedPermissions: Record<string, PermissionAction[]> = {};
-    MODULES_LIST.forEach((mod) => {
+    modules.forEach((mod) => {
       updatedPermissions[mod.name] = [...ACTIONS];
     });
 
@@ -138,7 +141,7 @@ export const ModulePermissionsTable: React.FC<ModulePermissionsTableProps> = ({
             Module permissions
           </h2>
           <p className="text-xs text-content-subtle mt-0.5 font-normal">
-            18 modules shown · module-specific actions supported
+            {modules.length} modules available · module-specific actions supported
           </p>
         </div>
 
@@ -156,11 +159,11 @@ export const ModulePermissionsTable: React.FC<ModulePermissionsTableProps> = ({
         </label>
       </div>
 
-      {/* Dynamic TanStack DataTable using MODULES_LIST directly */}
+      {/* Dynamic TanStack DataTable using live modules from backend */}
       <div className="px-5 pb-5">
         <DataTable
           columns={columns}
-          data={MODULES_LIST}
+          data={modules}
           emptyMessage="No modules available."
         />
       </div>

@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft } from "lucide-react";
 
 import { AddRoleFormValues, CreateRolePayload } from "../types/roles";
-import { MODULES_LIST } from "../data/modules.mock";
+import { useModules } from "../hooks/useModules";
 import { addRoleSchema } from "../utils/roleValidation.utils";
 import { useCreateRole } from "../hooks/useCreateRole";
 import { Button } from "./Button";
@@ -16,6 +16,9 @@ import { FormFieldError } from "./FormFieldError";
 
 export const AddRoleForm: React.FC = () => {
   const navigate = useNavigate();
+
+  // Live modules hook
+  const { data: modules = [] } = useModules();
 
   // TanStack Query custom mutation hook
   const { mutate: createRole, isPending, error } = useCreateRole();
@@ -80,7 +83,7 @@ export const AddRoleForm: React.FC = () => {
           {/* RoleSummaryCard isolates its own subscriptions via useWatch */}
           <RoleSummaryCard
             control={control}
-            totalModulesCount={MODULES_LIST.length}
+            totalModulesCount={modules.length}
           />
         </div>
 

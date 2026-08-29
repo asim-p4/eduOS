@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import { connectDB } from "./config/mongodb.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 import roleRoutes from "./routes/role.routes.js";
+import systemRoutes from "./routes/system.routes.js";
 
 const app = express();
 const PORT = process.env.PORT;
@@ -21,7 +22,11 @@ app.get("/health", (_req, res) => {
   res.status(200).json({ status: "ok", uptime: process.uptime() });
 });
 
+// Roles domain routes
 app.use("/roles", roleRoutes);
+
+// System domain routes (Departments & Modules CRUD)
+app.use("/system", systemRoutes);
 
 app.use(errorHandler);
 

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Shield, Users, LayoutGrid, Star } from 'lucide-react';
 import { RolesKpiData } from '../types/roles';
 import { RolesKpiCard } from './RolesKpiCard';
@@ -15,7 +15,7 @@ export const RolesKpiGrid: React.FC<RolesKpiGridProps> = ({ kpi }) => {
       value: kpi.totalRoles.count,
       subtitle: `${kpi.totalRoles.systemCount} system · ${kpi.totalRoles.customCount} custom`,
       icon: Shield,
-      accent: 'blue' as const,
+      iconColor: 'text-kpi-blue',
     },
     {
       id: 'assigned-users',
@@ -23,7 +23,7 @@ export const RolesKpiGrid: React.FC<RolesKpiGridProps> = ({ kpi }) => {
       value: kpi.assignedUsers.count,
       subtitle: kpi.assignedUsers.subtitle,
       icon: Users,
-      accent: 'green' as const,
+      iconColor: 'text-kpi-green',
     },
     {
       id: 'permission-modules',
@@ -31,7 +31,7 @@ export const RolesKpiGrid: React.FC<RolesKpiGridProps> = ({ kpi }) => {
       value: kpi.permissionModules.count,
       subtitle: kpi.permissionModules.subtitle,
       icon: LayoutGrid,
-      accent: 'purple' as const,
+      iconColor: 'text-kpi-purple',
     },
     {
       id: 'custom-roles',
@@ -39,7 +39,7 @@ export const RolesKpiGrid: React.FC<RolesKpiGridProps> = ({ kpi }) => {
       value: kpi.customRoles.count,
       subtitle: kpi.customRoles.subtitle,
       icon: Star,
-      accent: 'amber' as const,
+      iconColor: 'text-kpi-amber',
     },
   ];
 
@@ -52,7 +52,7 @@ export const RolesKpiGrid: React.FC<RolesKpiGridProps> = ({ kpi }) => {
           value={item.value}
           subtitle={item.subtitle}
           icon={item.icon}
-          accent={item.accent}
+          iconColor={item.iconColor}
         />
       ))}
     </div>
